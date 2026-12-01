@@ -1,0 +1,237 @@
+{
+  "service": "SSE Tournament",
+  "generatedAt": "2026-12-01T07:12:31.228828Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/auth/callback",
+      "service": "SSE Tournament",
+      "description": "Read auth / callback (SSE Tournament).",
+      "protected": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/login",
+      "service": "SSE Tournament",
+      "description": "Read auth / login (SSE Tournament).",
+      "protected": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "service": "SSE Tournament",
+      "description": "Create / trigger auth / logout (SSE Tournament).",
+      "protected": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "service": "SSE Tournament",
+      "description": "Read auth / me (SSE Tournament).",
+      "protected": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/endpoints",
+      "service": "SSE Tournament",
+      "description": "Auto-discovered list of all SSE Tournament API URLs and HTTP methods.",
+      "protected": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/games",
+      "service": "SSE Tournament",
+      "description": "Read games (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/games",
+      "service": "SSE Tournament",
+      "description": "Create / trigger games (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/games",
+      "service": "SSE Tournament",
+      "description": "Delete games (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/guilds",
+      "service": "SSE Tournament",
+      "description": "Read guilds (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/overview",
+      "service": "SSE Tournament",
+      "description": "Read overview (SSE Tournament).",
+      "protected": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/servers/[guildId]/audit",
+      "service": "SSE Tournament",
+      "description": "Read servers / guildId / audit (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/servers/[guildId]/games",
+      "service": "SSE Tournament",
+      "description": "Read servers / guildId / games (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/servers/[guildId]/games",
+      "service": "SSE Tournament",
+      "description": "Create / trigger servers / guildId / games (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/servers/[guildId]/games",
+      "service": "SSE Tournament",
+      "description": "Update servers / guildId / games (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/servers/[guildId]/games",
+      "service": "SSE Tournament",
+      "description": "Delete servers / guildId / games (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/servers/[guildId]",
+      "service": "SSE Tournament",
+      "description": "Read servers / guildId (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/servers/[guildId]",
+      "service": "SSE Tournament",
+      "description": "Update servers / guildId (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/servers/[guildId]/tournaments",
+      "service": "SSE Tournament",
+      "description": "Read servers / guildId / tournaments (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/servers/[guildId]/tournaments",
+      "service": "SSE Tournament",
+      "description": "Create / trigger servers / guildId / tournaments (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/servers",
+      "service": "SSE Tournament",
+      "description": "Read servers (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/tickets",
+      "service": "SSE Tournament",
+      "description": "Read tickets (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/tickets",
+      "service": "SSE Tournament",
+      "description": "Update tickets (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/tournaments/[id]/export",
+      "service": "SSE Tournament",
+      "description": "Read tournaments / id / export (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/tournaments/[id]/matches",
+      "service": "SSE Tournament",
+      "description": "Create / trigger tournaments / id / matches (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/tournaments/[id]/matches",
+      "service": "SSE Tournament",
+      "description": "Update tournaments / id / matches (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/tournaments/[id]/registrations",
+      "service": "SSE Tournament",
+      "description": "Create / trigger tournaments / id / registrations (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/tournaments/[id]/registrations",
+      "service": "SSE Tournament",
+      "description": "Update tournaments / id / registrations (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/tournaments/[id]",
+      "service": "SSE Tournament",
+      "description": "Read tournaments / id (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/tournaments/[id]",
+      "service": "SSE Tournament",
+      "description": "Update tournaments / id (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tournaments/[id]",
+      "service": "SSE Tournament",
+      "description": "Delete tournaments / id (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/tournaments/[id]/teams",
+      "service": "SSE Tournament",
+      "description": "Update tournaments / id / teams (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/tournaments",
+      "service": "SSE Tournament",
+      "description": "Read tournaments (SSE Tournament).",
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/tournaments",
+      "service": "SSE Tournament",
+      "description": "Create / trigger tournaments (SSE Tournament).",
+      "protected": true
+    }
+  ]
+}

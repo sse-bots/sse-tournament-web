@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { z } from "zod";
 import { getSession } from "@/lib/auth";
+import { enforceTournamentEndpointScope } from "@/lib/scope-enforcement";
 import { getCollections, toObjectId, writeAuditLog } from "@/lib/mongodb";
 import { resolveServerAccess } from "@/lib/rbac";
 import { bracketsOverlap, hydrateTournamentSummary } from "@/lib/tournament-service";
@@ -74,6 +75,8 @@ export async function GET(
 ) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  const scopeGuard = await enforceTournamentEndpointScope(req, session);
+  if (!scopeGuard.ok) return scopeGuard.response;
 
   const { guildId } = await context.params;
   const { access } = await resolveServerAccess(session, guildId);
@@ -123,6 +126,8 @@ export async function POST(
 ) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  const scopeGuard = await enforceTournamentEndpointScope(req, session);
+  if (!scopeGuard.ok) return scopeGuard.response;
 
   const { guildId } = await context.params;
   const { access, guildCfg } = await resolveServerAccess(session, guildId);

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSession } from "@/lib/auth";
+import { enforceTournamentEndpointScope } from "@/lib/scope-enforcement";
 import { getCollections, toIso, toObjectId, writeAuditLog } from "@/lib/mongodb";
 import { resolveServerAccess } from "@/lib/rbac";
 
@@ -13,6 +14,9 @@ const createGameSchema = z.object({
 });
 
 export async function GET(req: Request) {
+  const scopeGuard = await enforceTournamentEndpointScope(req, await getSession());
+  if (!scopeGuard.ok) return scopeGuard.response;
+
   const { searchParams } = new URL(req.url);
   const guildId = (searchParams.get("guildId") || "").trim();
 
@@ -36,6 +40,8 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  const scopeGuard = await enforceTournamentEndpointScope(req, session);
+  if (!scopeGuard.ok) return scopeGuard.response;
 
   const body = await req.json().catch(() => null);
   const parsed = createGameSchema.safeParse(body);
@@ -88,6 +94,8 @@ export async function POST(req: Request) {
 export async function DELETE(req: Request) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  const scopeGuard = await enforceTournamentEndpointScope(req, session);
+  if (!scopeGuard.ok) return scopeGuard.response;
 
   const { searchParams } = new URL(req.url);
   const id = (searchParams.get("id") || "").trim();

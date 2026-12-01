@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { z } from "zod";
 import { getSession } from "@/lib/auth";
+import { enforceTournamentEndpointScope } from "@/lib/scope-enforcement";
 import { getCollections, toObjectId, writeAuditLog } from "@/lib/mongodb";
 import { generateWeekMatches } from "@/lib/matchmaking-service";
 import {
@@ -95,9 +96,13 @@ const patchSchema = z.object({
 });
 
 export async function GET(
-  _req: Request,
+  req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const session = await getSession();
+  const scopeGuard = await enforceTournamentEndpointScope(req, session);
+  if (!scopeGuard.ok) return scopeGuard.response;
+
   const { id } = await context.params;
   const oid = toObjectId(id);
   if (!oid) return NextResponse.json({ error: "Invalid tournament ID." }, { status: 400 });
@@ -105,8 +110,6 @@ export async function GET(
   const { tournaments } = await getCollections();
   const doc = await tournaments.findOne({ _id: oid });
   if (!doc) return NextResponse.json({ error: "Tournament not found." }, { status: 404 });
-
-  const session = await getSession();
   const { access, guildCfg } = await resolveTournamentAccess(session, doc);
   const showStaff = access.canManageTournament || access.canAssignModerators;
 
@@ -134,6 +137,8 @@ export async function PATCH(
 ) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  const scopeGuard = await enforceTournamentEndpointScope(req, session);
+  if (!scopeGuard.ok) return scopeGuard.response;
 
   const { id } = await context.params;
   const oid = toObjectId(id);
@@ -663,11 +668,13 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _req: Request,
+  req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  const scopeGuard = await enforceTournamentEndpointScope(req, session);
+  if (!scopeGuard.ok) return scopeGuard.response;
 
   const { id } = await context.params;
   const oid = toObjectId(id);
