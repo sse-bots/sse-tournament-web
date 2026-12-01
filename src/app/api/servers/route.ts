@@ -1,4 +1,3 @@
-import { getSession } from "@/lib/auth";
 import { enforceTournamentEndpointScope } from "@/lib/scope-enforcement";
 import { NextResponse } from "next/server";
 import { fetchUserDiscordGuilds, getSession } from "@/lib/auth";
