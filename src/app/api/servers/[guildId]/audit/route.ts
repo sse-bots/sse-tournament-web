@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
+import { enforceTournamentEndpointScope } from "@/lib/scope-enforcement";
 import { getCollections, toIso } from "@/lib/mongodb";
 import { resolveServerAccess } from "@/lib/rbac";
 
@@ -12,6 +13,8 @@ export async function GET(
 ) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  const scopeGuard = await enforceTournamentEndpointScope(req, session);
+  if (!scopeGuard.ok) return scopeGuard.response;
 
   const { guildId } = await context.params;
   const { access } = await resolveServerAccess(session, guildId);

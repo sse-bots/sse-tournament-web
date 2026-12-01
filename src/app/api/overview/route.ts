@@ -1,3 +1,5 @@
+import { getSession } from "@/lib/auth";
+import { enforceTournamentEndpointScope } from "@/lib/scope-enforcement";
 import { NextResponse } from "next/server";
 import { getCollections } from "@/lib/mongodb";
 import { hydrateTournamentSummary } from "@/lib/tournament-service";
@@ -5,7 +7,10 @@ import { hydrateTournamentSummary } from "@/lib/tournament-service";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const scopeGuard = await enforceTournamentEndpointScope(req, await getSession());
+  if (!scopeGuard.ok) return scopeGuard.response;
+
   try {
     const { games, tournaments, registrations, teams, matches } =
       await getCollections();

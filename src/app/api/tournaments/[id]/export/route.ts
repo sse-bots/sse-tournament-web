@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
+import { enforceTournamentEndpointScope } from "@/lib/scope-enforcement";
 import { getCollections, toObjectId } from "@/lib/mongodb";
 import { resolveTournamentAccess } from "@/lib/rbac";
 
@@ -12,13 +13,15 @@ function csvCell(v: unknown): string {
 }
 
 export async function GET(
-  _req: Request,
+  req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
   const session = await getSession();
   if (!session) {
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });
   }
+  const scopeGuard = await enforceTournamentEndpointScope(req, session);
+  if (!scopeGuard.ok) return scopeGuard.response;
 
   const { id } = await context.params;
   const oid = toObjectId(id);

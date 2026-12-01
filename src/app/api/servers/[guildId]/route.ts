@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSession } from "@/lib/auth";
+import { enforceTournamentEndpointScope } from "@/lib/scope-enforcement";
 import { getCollections, toIso, writeAuditLog } from "@/lib/mongodb";
 import {
   extractGuildChannels,
@@ -21,13 +22,15 @@ const updateServerSettingsSchema = z.object({
 });
 
 export async function GET(
-  _req: Request,
+  req: Request,
   context: { params: Promise<{ guildId: string }> }
 ) {
   const session = await getSession();
   if (!session) {
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });
   }
+  const scopeGuard = await enforceTournamentEndpointScope(req, session);
+  if (!scopeGuard.ok) return scopeGuard.response;
 
   const { guildId } = await context.params;
   const { access, discordGuild, guildCfg } = await resolveServerAccess(
@@ -159,6 +162,8 @@ export async function PATCH(
   if (!session) {
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });
   }
+  const scopeGuard = await enforceTournamentEndpointScope(req, session);
+  if (!scopeGuard.ok) return scopeGuard.response;
 
   const { guildId } = await context.params;
   const { access } = await resolveServerAccess(session, guildId);

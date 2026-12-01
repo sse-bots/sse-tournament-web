@@ -8,6 +8,8 @@ import {
   getAccountsBaseUrl,
   getAppBaseUrl,
   getCookieSecurityOptions,
+  getOAuthClientId,
+  getOAuthClientSecret,
   isGlobalAdminUser,
   type StoredSession,
 } from "@/lib/auth";
@@ -19,6 +21,7 @@ interface OAuthStatePayload {
   state: string;
   verifier: string;
   nextPath: string;
+  requestedScopes?: string[];
   createdAt: number;
 }
 
@@ -57,8 +60,8 @@ export async function GET(req: Request) {
     return fail("Sign-in session expired or state mismatch. Please try again.");
   }
 
-  const clientId = (process.env.SSE_OAUTH_CLIENT_ID || "").trim();
-  const clientSecret = (process.env.SSE_OAUTH_CLIENT_SECRET || "").trim();
+  const clientId = getOAuthClientId();
+  const clientSecret = getOAuthClientSecret();
   const redirectUri = `${appBase}/api/auth/callback`;
   const accountsBase = getAccountsBaseUrl();
 
@@ -93,6 +96,7 @@ export async function GET(req: Request) {
   const tokenData = (await tokenRes.json()) as {
     access_token?: string;
     refresh_token?: string;
+    scope?: string;
   };
   if (!tokenData.access_token) {
     return fail("SSE Accounts did not return an access token.");
@@ -148,6 +152,19 @@ export async function GET(req: Request) {
     },
     accessToken: tokenData.access_token,
     refreshToken: tokenData.refresh_token || null,
+    scopes:
+      typeof tokenData.scope === "string" && tokenData.scope.trim()
+        ? tokenData.scope.trim().split(/\s+/).filter(Boolean)
+        : Array.isArray(saved.requestedScopes) && saved.requestedScopes.length > 0
+          ? saved.requestedScopes
+          : [
+              "openid",
+              "profile",
+              "email",
+              "offline_access",
+              "sse:servers",
+              "sse:roles",
+            ],
     expiresAt: Date.now() + 1000 * 60 * 60 * 24 * 14,
   };
 

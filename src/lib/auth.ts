@@ -9,6 +9,7 @@ export interface StoredSession {
   user: SessionUser;
   accessToken: string;
   refreshToken?: string | null;
+  scopes?: string[];
   expiresAt: number;
 }
 
@@ -41,6 +42,22 @@ export function getAppBaseUrl(): string {
     normalizeUrl(process.env.VERCEL_URL) ||
     "http://localhost:3000"
   );
+}
+
+export function getOAuthClientId(): string {
+  return (
+    process.env.SSE_OAUTH_CLIENT_ID ||
+    process.env.SSE_CLIENT_ID ||
+    ""
+  ).trim();
+}
+
+export function getOAuthClientSecret(): string {
+  return (
+    process.env.SSE_OAUTH_CLIENT_SECRET ||
+    process.env.SSE_CLIENT_SECRET ||
+    ""
+  ).trim();
 }
 
 function getSessionSecret(): Buffer {

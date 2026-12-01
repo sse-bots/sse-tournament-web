@@ -1,3 +1,4 @@
+import { enforceTournamentEndpointScope } from "@/lib/scope-enforcement";
 import { NextResponse } from "next/server";
 import {
   fetchUserDiscordGuilds,
@@ -10,11 +11,13 @@ interface ManagedGuild { id: string; name: string; icon: string | null; owner: b
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: Request) {
   const session = await getSession();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  const scopeGuard = await enforceTournamentEndpointScope(req, session);
+  if (!scopeGuard.ok) return scopeGuard.response;
 
   const [{ guildConfig, tournaments, games }, discordGuilds] =
     await Promise.all([
